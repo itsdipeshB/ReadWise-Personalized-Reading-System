@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="section-head">
+  <div>
+    <h2>{{ category.name }}</h2>
+    <div class="muted">{{ category.description }}</div>
+  </div>
+
+  {% if user and user.role == 'user' %}
+    <a class="btn ghost" href="{{ url_for('user_home') }}">← Back</a>
+  {% else %}
+    <a class="btn ghost" href="{{ url_for('landing') }}">← Back</a>
+  {% endif %}
+</div>
+
+{% if books|length == 0 %}
+  <div class="card">No books in this category yet.</div>
+{% else %}
+<div class="grid">
+  {% for b in books %}
+  <div class="book-card">
+    <div class="cover">
+      {% if b.cover_filename %}
+        <img src="{{ url_for('static', filename='uploads/covers/' ~ b.cover_filename) }}" alt="cover">
+      {% else %}
+        <div class="cover-placeholder">No Cover</div>
+      {% endif %}
+    </div>
+    <div class="book-body">
+      <div class="book-title">{{ b.title }}</div>
+      <div class="muted small">{{ b.author or "Unknown" }}</div>
+      <div class="muted small">Estimated: {{ b.est_minutes }} min</div>
+      <div class="row">
+        <a class="btn small" href="{{ url_for('book_detail', book_id=b.id) }}">Details</a>
+        {% if user and user.role == 'user' %}
+          <a class="btn small primary" href="{{ url_for('reader', book_id=b.id) }}">Read</a>
+        {% else %}
+          <a class="btn small ghost" href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

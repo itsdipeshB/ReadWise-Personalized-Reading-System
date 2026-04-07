@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="reader-layout">
+  <div class="reader-left card">
+    <h3 class="m0">{{ book.title }}</h3>
+    <div class="muted small">
+      Predicted time: <b>{{ book.est_minutes }}</b> min • Words: {{ book.word_count }} • Pages: {{ book.page_count }}
+    </div>
+
+    <div class="timer-box">
+      <div class="timer-title">Session Timer</div>
+
+      <div class="timer-row">
+        <button class="btn small primary" id="btnStart">Start</button>
+        <button class="btn small" id="btnPause" disabled>Pause</button>
+        <button class="btn small" id="btnResume" style="display:none;">Resume</button>
+        <button class="btn small danger" id="btnReset" disabled>Start Over</button>
+      </div>
+
+      <div class="muted small">
+        Time spent: <b id="timeSpent">0:00</b> • Status: <b id="statusText">Not started</b>
+      </div>
+
+      <div class="muted small" style="margin-top:6px;">
+        Page: <b id="pageInfo">-</b> • Progress: <b id="progressInfo">-</b>
+      </div>
+    </div>
+
+    <div class="page-controls">
+      <button class="btn small" id="btnPrev" disabled>← Prev</button>
+      <button class="btn small" id="btnNext" disabled>Next →</button>
+    </div>
+
+    <a class="btn ghost" href="{{ url_for('book_detail', book_id=book.id) }}">Back to Details</a>
+  </div>
+
+  <div class="reader-right card">
+    <div class="reader-lock" id="readerLock">
+      <div class="lock-box">
+        <div class="lock-title">Ready to read?</div>
+        <div class="muted small">Click <b>Start</b> to begin. Navigation is locked until then.</div>
+      </div>
+    </div>
+
+    <canvas id="pdfCanvas"></canvas>
+
+    <div class="muted small" style="margin-top:10px;">
+      If PDF fails to render, open it:
+      <a href="{{ url_for('static', filename='uploads/pdfs/' ~ book.pdf_filename) }}" target="_blank">Open PDF</a>
+    </div>
+  </div>
+</div>
+
+<!-- Resume/StartOver popup -->
+<div class="modal-backdrop" id="resumeModal" style="display:none;">
+  <div class="modal-card">
+    <h3 class="m0">Continue reading?</h3>
+    <p class="muted small" id="resumeInfo"></p>
+    <div class="row" style="margin-top:12px;">
+      <button class="btn primary" id="modalResumeBtn">Resume</button>
+      <button class="btn danger" id="modalStartOverBtn">Start Over</button>
+      <button class="btn ghost" id="modalCancelBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rating popup -->
+<div class="modal-backdrop" id="ratingModal" style="display:none; z-index: 9999;">
+  <div class="modal-card" style="text-align: center;">
+    <h3 class="m0">🎉 You finished the book!</h3>
+    <p class="muted small">How would you rate it?</p>
+    <div id="ratingStars" style="font-size: 32px; cursor: pointer; margin: 12px 0; color: #ffb400;">
+      <span class="star" data-val="1">☆</span><span class="star" data-val="2">☆</span><span class="star" data-val="3">☆</span><span class="star" data-val="4">☆</span><span class="star" data-val="5">☆</span>
+    </div>
+    <div class="row" style="margin-top:12px; justify-content: center;">
+      <button class="btn primary" id="btnSubmitRating" disabled>Submit Rating</button>
+      <button class="btn ghost" id="btnSkipRating">Skip</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__BOOK__ = {
+    id: {{ book.id }},
+    categoryId: {{ book.category_id }},
+    pdfUrl: "{{ url_for('static', filename='uploads/pdfs/' ~ book.pdf_filename) }}",
+    estMinutes: {{ book.est_minutes or 0 }},
+    startOver: {{ 1 if request.args.get('start') else 0 }},
+    lastPage: {{ progress.last_page if progress else 1 }},
+    secondsSpent: {{ progress.seconds_spent if progress else 0 }},
+    totalPagesSaved: {{ progress.total_pages if progress else 1 }},
+    status: "{{ progress.status if progress else 'new' }}",
+    hasProgress: {{ 1 if progress else 0 }}
+  };
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="{{ url_for('static', filename='js/reader.js') }}"></script>
+
+{% endblock %}

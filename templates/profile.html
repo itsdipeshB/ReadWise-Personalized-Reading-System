@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="section-head">
+  <h2>Your Profile</h2>
+  <div class="muted">See completed and in-progress books.</div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h3>Reading Behaviour</h3>
+    <div class="muted small">Average WPM: <b>{{ behavior.avg_wpm }}</b></div>
+    <div class="muted small">Completion Rate: <b>{{ behavior.completion_rate }}</b></div>
+    <div class="muted small">Completed Books Used for Learning: <b>{{ behavior.history_count }}</b></div>
+  </div>
+
+  <div class="card">
+    <h3>In Progress</h3>
+    {% if inprog|length == 0 %}
+      <div class="muted">No in-progress books.</div>
+    {% else %}
+      {% for r in inprog %}
+        <div class="list-item">
+          <div><b>{{ r.title }}</b> <span class="muted small">(page {{ r.last_page }}/{{ r.total_pages }})</span></div>
+          <a class="btn small primary" href="{{ url_for('reader', book_id=r.book_id) }}">Continue</a>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Completed</h3>
+    {% if completed|length == 0 %}
+      <div class="muted">No completed books yet.</div>
+    {% else %}
+      {% for r in completed %}
+        <div class="list-item">
+          <div>
+            <b>{{ r.title }}</b>
+            {% if r.rating %}
+              <div style="color: #ffb400; font-size: 14px; margin-top: 4px;">{{ '★' * r.rating }}{{ '☆' * (5 - r.rating) }}</div>
+            {% endif %}
+          </div>
+          <a class="btn small" href="{{ url_for('book_detail', book_id=r.book_id) }}">View</a>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

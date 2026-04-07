@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="detail">
+  <div class="detail-cover">
+    {% if book.cover_filename %}
+      <img src="{{ url_for('static', filename='uploads/covers/' ~ book.cover_filename) }}" alt="cover">
+    {% else %}
+      <div class="cover-placeholder big">No Cover</div>
+    {% endif %}
+  </div>
+
+  <div class="detail-body">
+    <h2>{{ book.title }}</h2>
+    <div class="muted">{{ book.author or "Unknown" }} • {{ book.category_name }}</div>
+
+    <div class="muted small" style="margin-top:8px;">
+      Pages: {{ book.page_count }} • Words: {{ book.word_count }} • Predicted time: {{ book.est_minutes }} min
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <b>About this book</b>
+      <p class="muted">{{ book.summary or "No summary added yet." }}</p>
+    </div>
+
+    {% if user and user.role=='user' %}
+      <div class="row">
+        {% if progress %}
+          <a class="btn primary" href="{{ url_for('reader', book_id=book.id) }}">Continue Reading (page {{ progress.last_page }})</a>
+          <a class="btn" href="{{ url_for('reader', book_id=book.id) }}?start=1">Start Over</a>
+        {% else %}
+          <a class="btn primary" href="{{ url_for('reader', book_id=book.id) }}">Start Reading</a>
+        {% endif %}
+        <a class="btn ghost" href="{{ url_for('category_page', category_id=book.category_id) }}">Back</a>
+      </div>
+    {% else %}
+      <div class="row">
+        <a class="btn primary" href="{{ url_for('login') }}">Login to Read</a>
+        <a class="btn ghost" href="{{ url_for('landing') }}">Back</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

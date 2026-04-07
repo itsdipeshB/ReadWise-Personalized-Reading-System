@@ -1,0 +1,61 @@
+{% extends "admin/admin_base.html" %}
+{% block admin_content %}
+<div class="grid2">
+  <div class="card">
+    <h3>Upload Book (PDF)</h3>
+    <form method="post" enctype="multipart/form-data" class="form">
+      <label>Title</label>
+      <input name="title" required>
+
+      <label>Author</label>
+      <input name="author">
+
+      <label>Category</label>
+      <select name="category_id" required>
+        <option value="0">Select category</option>
+        {% for c in categories %}
+          <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Short Summary</label>
+      <textarea name="summary" rows="4"></textarea>
+
+      <label>PDF File</label>
+      <input name="pdf" type="file" accept=".pdf" required>
+
+      <label>Cover Image (optional)</label>
+      <input name="cover" type="file" accept=".png,.jpg,.jpeg,.webp">
+
+      <div class="muted small">
+        Word count + pages will be extracted automatically from PDF.
+      </div>
+
+      <button class="btn primary" type="submit">Upload</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Uploaded Books</h3>
+    {% if books|length == 0 %}
+      <div class="muted">No books uploaded yet.</div>
+    {% else %}
+      {% for b in books %}
+        <div class="list-item">
+          <div>
+            <b>{{ b.title }}</b>
+            <div class="muted small">
+              {{ b.category_name }} • {{ b.author or "Unknown" }} •
+              {{ b.word_count }} words • {{ b.page_count }} pages • {{ b.est_minutes }} min
+            </div>
+          </div>
+          <form method="post" action="{{ url_for('admin_delete_book', book_id=b.id) }}"
+                onsubmit="return confirm('Delete this book?')">
+            <button class="btn small danger" type="submit">Delete</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

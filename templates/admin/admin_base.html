@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="section-head">
+  <h2>Admin Panel</h2>
+  <div class="muted small">Manage categories, books, and users.</div>
+</div>
+
+<div class="chips">
+  <a class="chip" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+  <a class="chip" href="{{ url_for('admin_categories') }}">Categories</a>
+  <a class="chip" href="{{ url_for('admin_books') }}">Books</a>
+  <a class="chip" href="{{ url_for('admin_users') }}">Users</a>
+</div>
+
+{% block admin_content %}{% endblock %}
+{% endblock %}

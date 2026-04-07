@@ -1,0 +1,20 @@
+{% extends "admin/admin_base.html" %}
+{% block admin_content %}
+<div class="card">
+  <h3>History: {{ target.name }} ({{ target.email }}) </h3>
+  {% if rows|length == 0 %}
+    <div class="muted">No reading progress yet.</div>
+  {% else %}
+    {% for r in rows %}
+      <div class="list-item">
+        <div>
+          <b>{{ r.title }}</b>
+          <div class="muted small">
+            {{ r.status }} • Page {{ r.last_page }}/{{ r.total_pages }} • {{ (r.seconds_spent//60) }} min
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

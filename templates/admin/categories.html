@@ -1,0 +1,31 @@
+{% extends "admin/admin_base.html" %}
+{% block admin_content %}
+<div class="grid2">
+  <div class="card">
+    <h3>Add Category</h3>
+    <form method="post" class="form">
+      <label>Name</label>
+      <input name="name" required>
+      <label>Description</label>
+      <textarea name="description" rows="3"></textarea>
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Existing Categories</h3>
+    {% for c in categories %}
+      <div class="list-item">
+        <div>
+          <b>{{ c.name }}</b>
+          <div class="muted small">{{ c.description }}</div>
+        </div>
+        <form method="post" action="{{ url_for('admin_delete_category', category_id=c.id) }}"
+              onsubmit="return confirm('Delete category? Books will also be removed.')">
+          <button class="btn small danger" type="submit">Delete</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

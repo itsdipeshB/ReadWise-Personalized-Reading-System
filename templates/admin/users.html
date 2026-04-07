@@ -1,0 +1,25 @@
+{% extends "admin/admin_base.html" %}
+{% block admin_content %}
+<div class="card">
+  <h3>Users</h3>
+  {% if users|length == 0 %}
+    <div class="muted">No users yet.</div>
+  {% else %}
+    {% for u in users %}
+      <div class="list-item">
+        <div>
+          <b>{{ u.name }}</b>
+          <div class="muted small">{{ u.email }} • joined {{ u.created_at }}</div>
+        </div>
+        <div class="row">
+          <a class="btn small" href="{{ url_for('admin_user_history', user_id=u.id) }}">History</a>
+          <form method="post" action="{{ url_for('admin_delete_user', user_id=u.id) }}"
+                onsubmit="return confirm('Delete user and all history?')">
+            <button class="btn small danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

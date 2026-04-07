@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="section-head">
+  <div>
+    <h2>Recommended Books</h2>
+    <div class="muted">Browse recommendations based on your reading behavior.</div>
+  </div>
+</div>
+
+<div class="chips" style="margin-bottom: 16px;">
+  <a class="chip {% if active_filter == 'all' %}active{% endif %}" href="{{ url_for('recommend', filter='all') }}">All</a>
+  <a class="chip {% if active_filter == 'continue' %}active{% endif %}" href="{{ url_for('recommend', filter='continue') }}">Continue Reading</a>
+  <a class="chip {% if active_filter == 'for_you' %}active{% endif %}" href="{{ url_for('recommend', filter='for_you') }}">For You</a>
+  <a class="chip {% if active_filter == 'short' %}active{% endif %}" href="{{ url_for('recommend', filter='short') }}">Short Reads</a>
+  <a class="chip {% if active_filter == 'long' %}active{% endif %}" href="{{ url_for('recommend', filter='long') }}">Long Reads</a>
+  <a class="chip {% if active_filter == 'author' %}active{% endif %}" href="{{ url_for('recommend', filter='author') }}">By Author</a>
+  <a class="chip {% if active_filter == 'explore' %}active{% endif %}" href="{{ url_for('recommend', filter='explore') }}">Explore New</a>
+</div>
+
+<div class="section-head" style="margin-top: 0;">
+  <h3>{{ filter_labels[active_filter] }}</h3>
+</div>
+
+{% if books|length == 0 %}
+  <div class="card">
+    <div class="muted">No books available in this recommendation section yet.</div>
+  </div>
+{% else %}
+<div class="grid">
+  {% for b in books %}
+  <div class="book-card">
+    <div class="cover">
+      {% if b.cover_filename %}
+        <img src="{{ url_for('static', filename='uploads/covers/' ~ b.cover_filename) }}" alt="cover">
+      {% else %}
+        <div class="cover-placeholder">No Cover</div>
+      {% endif %}
+    </div>
+    <div class="book-body">
+      <div class="book-title">{{ b.title }}</div>
+      <div class="muted small">{{ b.author or "Unknown" }} • {{ b.category_name }}</div>
+      <div class="muted small">Estimated: {{ b.est_minutes }} min</div>
+      <div class="row">
+        <a class="btn small" href="{{ url_for('book_detail', book_id=b.id) }}">Details</a>
+        <a class="btn small primary" href="{{ url_for('reader', book_id=b.id) }}">Read</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}
