@@ -1,117 +1,112 @@
 Personalized Reading System
 
 
-📌 About the Project
+About the Project
 
 
 This project is a web-based reading system that helps users read books in a smarter way. It estimates how much time a user will need to read a book and gives recommendations based on their reading behavior.
-
-
-
 The system becomes more accurate over time as it learns how fast or slow the user reads.
 
-🎯 Goal of the System
+Goal of the System:
 
+1.The main goal of this system is to:
 
-The main goal of this system is to:
+2.Help users know how long a book will take to read
 
-Help users know how long a book will take to read
+3.Track reading progress
 
-Track reading progress
+4.Provide personalized book recommendations
 
-Provide personalized book recommendations
+5.Improve reading efficiency using simple machine learning
 
-Improve reading efficiency using simple machine learning
+How the System Works (Simple):
 
-⚙️ How the System Works (Simple)
-User logs into the system
+1.User logs into the system
 
-User selects a book and starts reading
+2.User selects a book and starts reading
 
-System tracks reading time and progress
+3.System tracks reading time and progress
 
-System estimates reading time based on word count
+4.System estimates reading time based on word count
 
-After reading, system updates user reading speed
+5.After reading, system updates user reading speed
 
-Future book predictions become more personalized
+6.Future book predictions become more personalized
 
-System recommends books based on:
+7.System recommends books based on:
 
-Reading speed
+a.Reading speed
 
-Categories
+b.Categories
 
-Authors
+c.Authors
 
-Past reading behavior
+d.Past reading behavior
 
-🧠 System Output for User
-Estimated reading time for each book
+System Output for User:
 
-Personalized reading experience
+1.Estimated reading time for each book
 
-Smart book recommendations
+2.Personalized reading experience
 
-Reading progress tracking
+3.Smart book recommendations
 
-📂 Project Structure
+4.Reading progress tracking
+
+Project Structure:
 
 
 🔹 Frontend (UI part)
 
+1.Handles what user sees and interacts with
 
-Handles what user sees and interacts with
+2.templates/ → HTML pages (UI)
 
-templates/ → HTML pages (UI)
-
-static/ → CSS, JS, images
+3.static/ → CSS, JS, images
 
 🔹 Backend (Logic part)
 
+1.Handles system processing and data
 
-Handles system processing and data
+2.app.py → Main backend file (Flask)
 
-app.py → Main backend file (Flask)
+3.db.py → Database connection
 
-db.py → Database connection
-
-Routes → login, reading, recommendation, admin
+4.Routes → login, reading, recommendation, admin
 
 🔹 Database
 
+1.Stores system data
 
-Stores system data
+2.Users
 
-Users
+3.Books
 
-Books
+4.Categories
 
-Categories
-
-Reading progress
+5.Reading progress
 
 🔹 Machine Learning (ML part)
-ml/reading_time_model.txt → trained model
 
-ml/dataset.csv → dataset used for training
+1.ml/reading_time_model.txt → trained model
 
-ML logic inside app.py
+2.ml/dataset.csv → dataset used for training
 
-
+3.ML logic inside app.py
 
 Used for:
 
-Predicting reading time
+1.Predicting reading time
 
-Adjusting prediction based on user behavior
+2.Adjusting prediction based on user behavior
 
-🚀 Technologies Used
-HTML, CSS, JavaScript
+Technologies Used:
 
-Python (Flask)
+1.HTML, CSS, JavaScript
 
-MySQL
+2.Python (Flask)
+
+3.MySQL
 
 PyPDF2 (for word count)
 
